@@ -1,0 +1,138 @@
+{% extends "reviews/base.html" %}
+{% load static %} 
+{% block title %}
+    {{ movie.title }} Movie Details
+{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="movie-details-card rounded-4 overflow-hidden shadow-sm">
+                <img src="{% static 'reviews/images/' %}{{ movie.image }}" class="movie-detail-image" alt="{{ movie.title }}">
+                <div class="p-5">
+                    <div class="text-center mb-4">
+                        <span class="badge movie-label rounded-pill px-3 py-2 mb-3">
+                            MOVIE DETAILS
+                        </span>
+                        <h1 class="display-5 fw-bold mb-2">
+                            {{ movie.title }}
+                        </h1>
+                        <p class="text-secondary mb-0">
+                            {{ movie.year }} • {{ movie.genre }} • {{ movie.language }}
+                        </p>
+                    </div>
+                    <hr class="border-secondary my-4">
+                    <div class="text-center mb-4">
+                        <p class="text-secondary mb-2">Rating</p>
+                        <h2 class="fw-bold rating">
+                            ★ {{ movie.rating }}/5
+                        </h2>
+                        {% if movie.review %}
+                            <span class="badge good-badge px-3 py-2 rounded-pill">
+                                ✓ Its a good movie
+                            </span>
+                        {% else %}
+                            <span class="badge bad-badge px-3 py-2 rounded-pill">
+                                ✕ Its a disaster
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Actor</small>
+                                <h5>{{ movie.actor }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Actress</small>
+                                <h5>{{ movie.actress }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Director</small>
+                                <h5>{{ movie.director }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Genre</small>
+                                <h5>{{ movie.genre }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Release Year</small>
+                                <h5>{{ movie.year }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <small>Language</small>
+                                <h5>{{ movie.language }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-5">
+                        <a href="{% url 'index' %}" class="btn btn-primary rounded-pill px-4 py-2">
+                            ← Back to Movies
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .movie-details-card {
+        background: #ffffff;
+        border: 1px solid #e5dcd6;
+    }
+    .movie-detail-image {
+        width: 100%;
+        height: 500px;
+        object-fit: contain;
+        background: #f3eeea;
+    }
+    .movie-label {
+        background: #c9a0a0;
+        color: #ffffff;
+        letter-spacing: 1px;
+    }
+    .rating {
+        color: #b28a45;
+    }
+    .info-box {
+        background: #faf7f4;
+        border: 1px solid #e5dcd6;
+        border-radius: 12px;
+        padding: 18px;
+        transition: 0.3s;
+    }
+    .info-box:hover {
+        border-color: #c9a0a0;
+        transform: translateY(-3px);
+    }
+    .info-box small {
+        color: #766e6b;
+    }
+    .info-box h5 {
+        color: #2b2525;
+        margin: 5px 0 0;
+    }
+    .good-badge {
+        background: #e5f3eb;
+        color: #3d805b;
+    }
+    .bad-badge {
+        background: #f7e4e4;
+        color: #a34f4f;
+    }
+</style>
+
+{% endblock %}

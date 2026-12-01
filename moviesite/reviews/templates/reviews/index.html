@@ -1,0 +1,96 @@
+{% extends "reviews/base.html" %}
+{% load static %}
+
+{% block title %}
+    Movies
+{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <span class="badge rounded-pill px-3 py-2 mb-3 movie-label">
+            MOVIE COLLECTION
+        </span>
+        <h1 class="display-4 fw-bold">
+            Movies To Check
+        </h1>
+        <p class="text-secondary">
+            Explore movies, ratings, actors, genres and more
+        </p>
+    </div>
+    <div class="row g-4">
+        {% for movie in movies %}
+        <div class="col-md-6 col-lg-4">
+            <a href="{% url 'detail' movie.slug %}" class="text-decoration-none text-dark">
+                <div class="card movie-card border-0 shadow-sm rounded-4 h-100">
+                    <img src="{% static 'reviews/images/' %}{{ movie.image }}" class="card-img-top movie-image" alt="{{ movie.title }}">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge genre-badge rounded-pill">
+                                {{ movie.genre }}
+                            </span>
+                            <span class="rating">
+                                ★ {{ movie.rating }}/5
+                            </span>
+                        </div>
+                        <h3 class="fw-bold mb-3">
+                            {{ movie.title }}
+                        </h3>
+                        <p class="text-secondary mb-0">
+                            {{ movie.year }} • {{ movie.language }}
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .movie-card {
+        background: #ffffff !important;
+        overflow: hidden;
+        border: 1px solid #e5dcd6 !important;
+        transition: all 0.35s ease;
+    }
+    .movie-card:hover {
+        transform: translateY(-8px);
+        border-color: #c9a0a0 !important;
+        box-shadow: 0 20px 45px rgba(185, 130, 130, 0.18) !important;
+    }
+    .movie-image {
+        width: 100%;
+        height: 350px;
+        object-fit: contain;
+        background: #f3eeea;
+        transition: transform 0.4s ease;
+    }
+    .movie-card:hover .movie-image {
+        transform: scale(1.03);
+    }
+    .movie-label {
+        background: #c9a0a0;
+        color: #ffffff;
+        letter-spacing: 1px;
+    }
+    .genre-badge {
+        background: #f1e4e1;
+        color: #986666;
+    }
+    .rating {
+        color: #b28a45;
+        font-weight: 600;
+    }
+    .movie-card h3 {
+        font-family: 'Playfair Display', serif;
+        color: #2b2525;
+        transition: 0.3s;
+    }
+    .movie-card:hover h3 {
+        color: #a66f6f;
+    }
+</style>
+
+{% endblock %}
